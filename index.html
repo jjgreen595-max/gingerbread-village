@@ -18,7 +18,6 @@
   .moon{position:absolute;top:6vh;right:9vw;width:min(90px,12vw);aspect-ratio:1;border-radius:50%;
     background:radial-gradient(circle at 35% 35%,#fffdf2,#e7e2c8);
     box-shadow:0 0 40px 12px rgba(255,250,220,.28)}
-  /* falling snow */
   .flake{position:absolute;top:-10vh;color:#fff;opacity:.85;animation:fall linear infinite;
     will-change:transform}
   @keyframes fall{
@@ -30,11 +29,9 @@
   h1{margin:.4rem 0 0;font-size:clamp(1rem,3.4vw,1.9rem);letter-spacing:.14em;text-transform:uppercase;
     font-weight:600;color:#ffe9c9;text-shadow:0 0 18px rgba(255,196,120,.45);text-align:center}
   h1 span{display:block;font-size:.62em;letter-spacing:.3em;color:#a9b9e6;margin-top:.35em}
-  /* ground */
   .ground{position:absolute;left:0;right:0;bottom:0;height:32vh;
     background:linear-gradient(#dfe9ff,#b9c8ea 60%,#9fb0d8);
     border-radius:50% 50% 0 0/18vh 18vh 0 0}
-  /* path */
   .path{position:absolute;bottom:0;left:50%;transform:translateX(-50%);
     width:min(30vw,220px);height:22vh;
     background:radial-gradient(ellipse at 50% 0%,#fff 0%,#f6e7d8 38%,#e8d3c0 70%,#d9c0ab 100%);
@@ -42,7 +39,6 @@
     filter:drop-shadow(0 0 14px rgba(255,245,230,.6))}
   .path::after{content:"";position:absolute;inset:0;
     background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 6px,transparent 6px 16px);opacity:.5}
-  /* village row */
   .village{position:relative;display:flex;align-items:flex-end;justify-content:center;
     gap:clamp(4px,3vw,52px);width:100%;max-width:1000px;padding-bottom:12vh}
   .house{position:relative;border:0;background:none;padding:0;cursor:pointer;
@@ -54,7 +50,6 @@
   .house.h3{width:clamp(90px,18vw,190px)}
   .house svg{display:block;width:100%;height:auto;overflow:visible;
     filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
-  /* gumdrop windows */
   .pane{fill:#3a2140;stroke:var(--icing);stroke-width:2.5;transition:fill .4s ease,filter .4s ease}
   .lit .pane{fill:#ffd166;filter:drop-shadow(0 0 6px #ffb347) drop-shadow(0 0 14px #ff9c2e)}
   .lit .glow{opacity:.85}
@@ -63,7 +58,6 @@
     width:70%;height:6vh;border-radius:50%;background:radial-gradient(ellipse,rgba(255,190,90,.28),transparent 70%);
     opacity:0;transition:opacity .4s;pointer-events:none}
   .lit::after{opacity:1}
-  /* candy canes */
   .cane{position:relative;width:clamp(26px,4.5vw,52px);flex:0 0 auto;margin-bottom:3vh}
   .cane svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
   .hint{font-size:clamp(.62rem,1.6vw,.82rem);letter-spacing:.18em;text-transform:uppercase;
@@ -95,7 +89,6 @@
       </svg>
     </div>
 
-    <!-- House 1 -->
     <button class="house h1" aria-pressed="false" aria-label="Gingerbread house one, toggle window glow">
       <svg viewBox="0 0 120 140" role="img">
         <ellipse class="glow" cx="60" cy="128" rx="54" ry="10" fill="#ffb347" opacity="0"/>
@@ -122,7 +115,6 @@
       </svg>
     </div>
 
-    <!-- House 2 -->
     <button class="house h2" aria-pressed="false" aria-label="Gingerbread house two, toggle window glow">
       <svg viewBox="0 0 120 140" role="img">
         <ellipse class="glow" cx="60" cy="128" rx="54" ry="10" fill="#ffb347" opacity="0"/>
@@ -139,7 +131,6 @@
       </svg>
     </button>
 
-    <!-- House 3 -->
     <button class="house h3" aria-pressed="false" aria-label="Gingerbread house three, toggle window glow">
       <svg viewBox="0 0 120 140" role="img">
         <ellipse class="glow" cx="60" cy="128" rx="54" ry="10" fill="#ffb347" opacity="0"/>
@@ -166,8 +157,6 @@
 (function(){
   var sky=document.getElementById('sky');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // stars
   for(var i=0;i<70;i++){
     var s=document.createElement('div');
     s.className='star';
@@ -177,7 +166,6 @@
     s.style.transform='scale('+(0.6+Math.random()*1.6).toFixed(2)+')';
     sky.appendChild(s);
   }
-  // snow
   var glyphs=['\u2744','\u2745','\u2746','\u2022'];
   var count=reduce?26:70;
   for(var j=0;j<count;j++){
@@ -189,15 +177,13 @@
     var dur=6+Math.random()*10;
     f.style.animationDuration=dur.toFixed(2)+'s';
     f.style.animationDelay=(-Math.random()*dur).toFixed(2)+'s';
-    if(reduce){ // static scatter
+    if(reduce){
       f.style.animation='none';
       f.style.top=(Math.random()*100).toFixed(2)+'%';
       f.style.opacity=(0.15+Math.random()*0.4).toFixed(2);
     }
     sky.appendChild(f);
   }
-
-  // toggle windows
   var houses=document.querySelectorAll('.house');
   Array.prototype.forEach.call(houses,function(h){
     h.addEventListener('click',function(){
